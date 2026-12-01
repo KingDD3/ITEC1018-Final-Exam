@@ -1,12 +1,12 @@
+
 Module main()
-  //Declare constants for scholarship eligibility criteria
-  Constant Real MIN_GPA = 3.5
+    //Declare constants for scholarship eligibility criteria
+    Constant Real MIN_GPA = 3.5
 	Constant Integer MIN_SAT = 1200
 	Constant Integer MIN_ACT = 25
 
-  //Declare variables for test scores
-
-  Declare Real gpa
+    //Declare variables for test scores
+    Declare Real gpa
 	Declare Real sat
 	Declare Real act
 
