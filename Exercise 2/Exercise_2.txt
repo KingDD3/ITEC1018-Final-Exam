@@ -1,1 +1,32 @@
+Module main()
+  //Declare constants for scholarship eligibility criteria
+  Constant Real MIN_GPA = 3.5
+	Constant Integer MIN_SAT = 1200
+	Constant Integer MIN_ACT = 25
 
+  //Declare variables for test scores
+
+  Declare Real gpa
+	Declare Real sat
+	Declare Real act
+
+	// Prompt user to enter test scores
+	Display "Enter GPA."
+	Input gpa
+	Display "Enter SAT score. Enter 0 if you did not take the SAT"
+	Input sat
+	Display "Enter ACT score. Enter 0 if you did not take the ACT"
+	Input act
+
+	// Display the entered values
+	Display "GPA: ", gpa
+	Display "SAT score: ", sat
+	Display "ACT score: ", act
+
+	// Decide eligibility 
+	If gpa >= MIN_GPA AND (sat >= MIN_SAT OR act >= MIN_ACT) Then
+		Display "This student is eligible for the scholarship."
+	Else
+		Display "This student is ineligible for the scholarship."
+	End If
+End Module
