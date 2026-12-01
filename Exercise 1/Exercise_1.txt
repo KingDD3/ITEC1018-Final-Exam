@@ -1,1 +1,24 @@
+Module main()
+    Constant Real TAX_RATE = 0.08
+    Declare Integer numItems
+    Declare Real pricePerItem
+    Declare Real subtotal
+    Declare Real salesTax
+    Declare Real total
 
+    // Get the user input
+    Display "Enter number of items."
+    Input numItems
+    Display "Enter the price per item."
+    Input pricePerItem
+
+    // Perform the calculations
+    Set subtotal = numItems * pricePerItem
+    Set salesTax = subtotal * TAX_RATE
+    Set total = subtotal + salesTax
+
+    // Display the results as currency
+    Display "Subtotal: $", currency(subtotal)
+    Display "Sales Tax: $", currency(salesTax)
+    Display "Total: $", currency(total)
+End Module
