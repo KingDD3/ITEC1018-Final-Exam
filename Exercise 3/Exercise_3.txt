@@ -1,1 +1,50 @@
+Module main()
+	Declare Integer numStudents
+	Declare Integer studentNumber
+	Declare Real score
+	Declare Real totalScore
+	Declare Real average
+	Declare Integer countHighScores
+
+	//Get user input for number of students
+	Display "Enter number of students in the class"
+	Input numStudents
+
+	//Keep asking until user input is valid, IF invalid
+	While numStudents < 1
+		Display "Invalid number. Enter 1 or more"
+		Input numStudents
+	End While
+
+	//Give variables their starting point
+	Set totalScore = 0
+	Set countHighScores = 0
+
+	//Loop once for each student
+	For studentNumber = 1 To numStudents
+		Display "Enter the score for student ", studentNumber
+		Input score
+
+		//Prompt user to re-enter input if invalid
+		While score < 0 OR score > 100
+			Display "Invalid score. Enter a score between 0 and 100."
+			Input score
+		End While
+
+		//Add score to running total
+		Set totalScore = totalScore + score
+	
+		//If student scored 90 and above, count this student
+		If score >= 90 Then 
+			Set countHighScores = countHighScores + 1
+		End If
+	End For
+
+	//Calculate average
+	Set average = totalScore / numStudents
+
+	//Display results	
+	Display "Class average: ", average
+	Display "Students who scored 90 and above: ", countHighScores
+End Module
 
