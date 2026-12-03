@@ -1,1 +1,63 @@
+Class InventoryItem
 
+   // Attributes (private)
+   Private String itemName
+   Private Integer quantity
+   Private Real price
+
+   // Constructor
+   Public Constructor InventoryItem(String name, Integer qty, Real cost)
+      Set itemName = name
+      Set quantity = qty
+      Set price = cost
+   End Constructor
+
+   // Getters
+   Public Function getItemName() 
+      Return itemName
+   End Function
+
+   Public Function getQuantity() 
+      Return quantity
+   End Function
+
+   Public Function getPrice() 
+      Return price
+   End Function
+
+   // Mutator (setter) for quantity
+   Public Module setQuantity(Integer qty)
+      Set quantity = qty
+   End Module
+
+   // Returns total value
+   Public Function calculateValue() 
+      Return quantity * price
+   End Function
+
+   // Displays everything about the item
+   Public Module displayItem()
+      Display "Item: ", itemName
+      Display "Quantity: ", quantity
+      Display "Price: $", price
+      Display "Total value: $", calculateValue()
+   End Module
+
+End Class
+
+
+// Main program
+Module main()
+   Declare InventoryItem item1
+   Declare InventoryItem item2
+
+   Set item1 = New InventoryItem("Notebook", 50, 2.50)
+   Set item2 = New InventoryItem("Backpack", 10, 35.00)
+
+   item1.displayItem()
+   item2.displayItem()
+
+   // Change the quantity of one item and show it again
+   item1.setQuantity(75)
+   item1.displayItem()
+End Module
