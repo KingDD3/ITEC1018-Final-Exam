@@ -1,1 +1,48 @@
+Declare String phrase
+Declare String cleaned = ""
+Declare Integer charCount = 0
+Declare Integer wordCount = 0
+Declare Boolean inWord = False
+Declare Boolean isPalindrome = True
+Declare Integer phraseLength
+Declare Integer j = 0
+
+Display "Enter a sentence or phrase: "
+Input phrase
+
+// Convert to uppercase so capitalization is ignored
+Set phrase = toUpperCase(phrase)
+Set phraseLength = length(phrase)
+
+// Count characters, count words, and build a copy with no spaces
+For Integer i = 0 To phraseLength - 1
+   If phrase[i] != " " Then
+      Set charCount = charCount + 1
+      Set cleaned = cleaned + phrase[i]
+      If inWord = False Then
+         Set wordCount = wordCount + 1
+         Set inWord = True
+      End If
+   Else
+      Set inWord = False
+   End If
+End For
+
+// Palindrome check: compare the front to the back
+Set phraseLength = length(cleaned)
+While j < phraseLength / 2 AND isPalindrome = True
+   If cleaned[j] != cleaned[phraseLength - 1 - j] Then
+      Set isPalindrome = False
+   End If
+   Set j = j + 1
+End While
+
+Display "Characters (excluding spaces): ", charCount
+Display "Number of words: ", wordCount
+
+If isPalindrome = True Then
+   Display "Yes, the phrase is a palindrome."
+Else
+   Display "No, the phrase is not a palindrome."
+End If
 
