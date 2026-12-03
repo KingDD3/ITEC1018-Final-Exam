@@ -1,1 +1,18 @@
+Module main()
+	//Declare variables
+	Declare Integer courseNumber
 
+	//Get the course number from the user
+	Display "Enter a valid course number."
+	Input courseNumber
+
+	//Validate the course number
+	While courseNumber < 1000 Or courseNumber > 9999 Or courseNumber MOD 2 != 0
+		Display "Invalid. The course number must be between 1000 and 9999 and be even."
+		Display "Enter a valid course number."
+		Input courseNumber
+	End While
+
+	//Display the confirmation message
+	Display "Course number ", courseNumber, " has been accepted."
+End Module
