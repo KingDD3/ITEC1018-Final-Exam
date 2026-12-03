@@ -1,1 +1,30 @@
+Module main()
+	//Declare variables
+	Declare InputFile classFile
+	Declare OutputFile rosterFile
+	Declare String name
+	Declare Integer count
 
+	//Open the files
+	Open classFile "classlist.txt"
+	Open rosterFile "roster.txt"
+
+	//Write the header line
+	Write rosterFile "Class Roster"
+
+	//Read each name, count it, and write it in uppercase
+	Set count = 0
+
+	While Not EOF(classFile)
+		Read classFile name
+		Set count = count + 1
+		Write rosterFile toUpper(name)
+	End While
+
+	//Close the files
+	Close classFile
+	Close rosterFile
+
+	//Display the total number of students
+	Display "The total number of students is: ", count
+End Module
